@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787746969,
-        "narHash": "sha256-kvI15x0jjA5yuqJ9ZCqTchIVk9LcFaCj5prBDx1mFgw=",
+        "lastModified": 1794391914,
+        "narHash": "sha256-UZzYRK1GiBu3Fs3/KaAt0UEr555R/dOCueJrip7t/qU=",
         "owner": "datsfilipe",
         "repo": "datsnvim",
-        "rev": "7aa54c5c3417b42ae2ed1ef27f3f25a20136816e",
+        "rev": "de307739879eaa8838c5d2e3749b0d04ce78f450",
         "type": "github"
       },
       "original": {

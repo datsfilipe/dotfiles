@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import qs.components
 import qs.config
 import qs.state
@@ -11,8 +12,9 @@ Overlay {
   id: root
 
   property int selected: 0
+  property var bootEntries: []
 
-  readonly property var actions: [
+  readonly property var allActions: [
     {
       label: "lock",
       hint: "return to the lock screen",
@@ -34,11 +36,28 @@ Overlay {
       command: ["systemctl", "reboot"]
     },
     {
+      label: "windows",
+      hint: "reboot into windows",
+      command: ["systemctl", "reboot", "--boot-loader-entry=auto-windows"],
+      requires: "auto-windows"
+    },
+    {
       label: "shutdown",
       hint: "power off",
       command: ["systemctl", "poweroff"]
     }
   ]
+
+  readonly property var actions: root.allActions.filter(action => !action.requires || root.bootEntries.includes(action.requires))
+
+  Process {
+    running: true
+    command: ["systemctl", "reboot", "--boot-loader-entry=help"]
+
+    stdout: StdioCollector {
+      onStreamFinished: root.bootEntries = text.trim().split("\n").map(line => line.trim()).filter(line => line.length > 0)
+    }
+  }
 
   shown: ShellState.sessionOpen
   onDismissed: ShellState.sessionOpen = false
