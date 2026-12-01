@@ -14,7 +14,6 @@ Singleton {
   property bool sessionOpen: false
   property bool wallpapersOpen: false
   property bool controlCentreOpen: false
-  property bool notificationsOpen: false
   property bool mediaOpen: false
   property bool calendarOpen: false
   property bool locked: false
@@ -33,11 +32,10 @@ Singleton {
     root.trayMenu = null;
   }
 
-  readonly property bool anyOpen: root.launcherOpen || root.dashboardOpen || root.sessionOpen || root.wallpapersOpen || root.controlCentreOpen || root.notificationsOpen || root.calendarOpen
+  readonly property bool anyOpen: root.launcherOpen || root.dashboardOpen || root.sessionOpen || root.wallpapersOpen || root.controlCentreOpen || root.calendarOpen
 
   function closePopouts(): void {
     root.controlCentreOpen = false;
-    root.notificationsOpen = false;
     root.calendarOpen = false;
   }
 
@@ -47,7 +45,6 @@ Singleton {
     root.sessionOpen = false;
     root.wallpapersOpen = false;
     root.controlCentreOpen = false;
-    root.notificationsOpen = false;
     root.calendarOpen = false;
   }
 

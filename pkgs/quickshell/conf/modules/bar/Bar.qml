@@ -153,15 +153,6 @@ Scope {
               onClicked: ShellState.toggle("sessionOpen")
             }
 
-            TextButton {
-              Layout.alignment: Qt.AlignVCenter
-              implicitHeight: Appearance.sizes.barItemHeight
-              text: Notifs.count > 0 ? "msg " + Notifs.count : "msg"
-              accentColor: Notifs.silent ? Appearance.colors.error : Appearance.colors.accent
-              toggled: ShellState.notificationsOpen || Notifs.count > 0 || Notifs.silent
-              onClicked: ShellState.toggle("notificationsOpen")
-            }
-
             Monitor {
               Layout.alignment: Qt.AlignVCenter
             }

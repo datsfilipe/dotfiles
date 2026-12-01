@@ -125,7 +125,6 @@ in
       shellWrapper wsession --add-flags "ipc call session toggle"
       shellWrapper wdashboard --add-flags "ipc call dashboard toggle"
       shellWrapper wcontrol --add-flags "ipc call control toggle"
-      shellWrapper wnotifications --add-flags "ipc call notifications toggle"
       shellWrapper wmedia --add-flags "ipc call media toggle"
       shellWrapper wwallpapers --add-flags "ipc call wallpapers toggle"
       shellWrapper wlock --add-flags "ipc call lock lock"

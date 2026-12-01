@@ -23,7 +23,6 @@ ShellRoot {
   TrayMenu {}
 
   ControlCentre {}
-  NotificationCentre {}
   MediaDock {}
   CalendarPopout {}
 
@@ -123,14 +122,6 @@ ShellRoot {
 
     function toggle(): void {
       ShellState.mediaOpen = !ShellState.mediaOpen;
-    }
-  }
-
-  IpcHandler {
-    target: "notifications"
-
-    function toggle(): void {
-      ShellState.toggle("notificationsOpen");
     }
   }
 
