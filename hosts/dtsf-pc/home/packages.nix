@@ -6,7 +6,7 @@
   home.packages = with pkgs; [
     qbittorrent
     claude-code
-    codex
+    opencode
     pavucontrol
     obs-studio
     bc

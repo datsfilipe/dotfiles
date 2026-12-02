@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   mylib,
   myvars,
@@ -27,8 +28,14 @@
   modules.desktop.wm.niri.system.greeter.enable = true;
   modules.services.gdrive.enable = true;
   modules.services.ollama = {
-    enable = false;
-    inherit (myvars.ollama) modelsDir models personas;
+    enable = true;
+    inherit (myvars.ollama) modelsDir models;
+  };
+  services.ollama.home = "/home/${myvars.username}/.ollama";
+  systemd.services.ollama.serviceConfig = {
+    User = myvars.username;
+    DynamicUser = lib.mkForce false;
+    ProtectHome = lib.mkForce "read-only";
   };
   modules.desktop.wallpaper = {
     enable = true;

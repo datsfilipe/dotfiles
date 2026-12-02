@@ -59,4 +59,31 @@
   };
 
   modules.themes.${myvars.hostsConfig.theme}.enable = true;
+
+  xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
+    "$schema" = "https://opencode.ai/config.json";
+    model = "ollama/qwen3.8-flash-next:125b-a6b-q4_K_M";
+    provider.ollama = {
+      name = "Local Ollama";
+      npm = "@ai-sdk/openai-compatible";
+      options.baseURL = "http://127.0.0.1:11434/v1";
+      models."qwen3.8-flash-next:125b-a6b-q4_K_M" = {
+        name = "Qwen3.8 Flash Next";
+        modalities.input = ["text" "image"];
+        modalities.output = ["text"];
+        limit = {
+          context = 131072;
+          output = 32768;
+        };
+      };
+    };
+  };
+
+  xdg.configFile."opencode/cli.json".text = builtins.toJSON {
+    "$schema" = "https://opencode.ai/v2/cli.json";
+    theme = {
+      name = "system";
+      mode = "system";
+    };
+  };
 }
