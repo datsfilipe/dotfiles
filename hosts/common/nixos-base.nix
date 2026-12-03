@@ -6,6 +6,7 @@
   networking = {
     inherit hostName;
     networkmanager.enable = true;
+    hosts."192.168.31.2" = ["dtsf-server"];
   };
 
   users.defaultUserShell = lib.mkForce pkgs.fish;

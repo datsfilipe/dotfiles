@@ -13,6 +13,7 @@
   blockedHostsBlock =
     blockedHostsBegin
     + "\n"
+    + "192.168.31.2 dtsf-server\n"
     + lib.concatMapStrings (h: "127.0.0.1 ${h}\n::1 ${h}\n") myvars.blockedHosts
     + blockedHostsEnd;
 in {

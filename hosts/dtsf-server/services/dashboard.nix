@@ -3,7 +3,7 @@
     enable = true;
     openFirewall = true;
     listenPort = 8084;
-    allowedHosts = "localhost,dtsf-server,192.168.31.212";
+    allowedHosts = "localhost,dtsf-server,192.168.31.2";
     settings = {
       title = "dtsf-server";
       layout = [

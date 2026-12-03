@@ -61,7 +61,7 @@ in {
         -out "$CERT_DIR/cert.pem" \
         -days 3650 -nodes \
         -subj "/CN=dtsf-server" \
-        -addext "subjectAltName=DNS:dtsf-server,IP:192.168.31.212"
+        -addext "subjectAltName=DNS:dtsf-server,IP:192.168.31.2"
       chmod 640 "$CERT_DIR/key.pem"
       chmod 644 "$CERT_DIR/cert.pem"
       chown root:nginx "$CERT_DIR/key.pem"
