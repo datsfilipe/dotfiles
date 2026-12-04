@@ -2,24 +2,19 @@
 set -euo pipefail
 umask 077
 
-GREEN='\033[0;32m'
-YELLOW='\033[0;33m'
-RED='\033[0;31m'
-NC='\033[0m'
-
 SSH_KEY="$HOME/.ssh/alt_key"
 KEY_FILE="/var/lib/sops-nix/key.txt"
 SOPS_CONFIG=".sops.yaml"
 
 for bin in ssh-to-age age-keygen sudo; do
   if ! command -v "$bin" >/dev/null 2>&1; then
-    echo -e "${RED}error: '$bin' not found in PATH.${NC}"
+    printf 'error: %s is not installed\n' "$bin" >&2
     exit 1
   fi
 done
 
 if [ ! -f "$SOPS_CONFIG" ]; then
-  echo -e "${RED}error: $SOPS_CONFIG not found. Run this from the repo root.${NC}"
+  printf 'error: run this script from the repository root\n' >&2
   exit 1
 fi
 
@@ -27,20 +22,22 @@ recipient_is_known() {
   grep -qF "$1" "$SOPS_CONFIG"
 }
 
-if [ -f "$KEY_FILE" ] || sudo test -f "$KEY_FILE"; then
-  existing=$(sudo age-keygen -y "$KEY_FILE")
-  if recipient_is_known "$existing"; then
-    echo -e "${GREEN}$KEY_FILE already provisioned ($existing).${NC}"
-    exit 0
+invalid_key_file=false
+if sudo test -f "$KEY_FILE"; then
+  if existing=$(sudo age-keygen -y "$KEY_FILE" 2>/dev/null); then
+    if recipient_is_known "$existing"; then
+      printf 'key already installed: %s\n' "$KEY_FILE"
+      exit 0
+    fi
+    printf 'error: the key in %s is not listed in %s\n' "$KEY_FILE" "$SOPS_CONFIG" >&2
+    exit 1
   fi
-  echo -e "${RED}error: $KEY_FILE holds $existing, which is not a recipient in $SOPS_CONFIG.${NC}"
-  echo "move it aside and re-run to regenerate from $SSH_KEY."
-  exit 1
+  invalid_key_file=true
+  printf 'invalid age key in %s; checking %s\n' "$KEY_FILE" "$SSH_KEY"
 fi
 
 if [ ! -f "$SSH_KEY" ]; then
-  echo -e "${RED}error: neither $KEY_FILE nor $SSH_KEY exists on this host.${NC}"
-  echo "copy one of them from a provisioned host, then re-run."
+  printf 'error: SSH key not found: %s\n' "$SSH_KEY" >&2
   exit 1
 fi
 
@@ -54,11 +51,16 @@ ssh-to-age -private-key -i "$SSH_KEY" >"$TMP"
 derived=$(age-keygen -y "$TMP")
 
 if ! recipient_is_known "$derived"; then
-  echo -e "${RED}error: $SSH_KEY derives $derived, which is not a recipient in $SOPS_CONFIG.${NC}"
-  echo "that key cannot decrypt this repo's secrets."
+  printf 'error: the key derived from %s is not listed in %s\n' "$SSH_KEY" "$SOPS_CONFIG" >&2
   exit 1
 fi
 
+if [ "$invalid_key_file" = true ]; then
+  backup="${KEY_FILE}.invalid.$(date +%Y%m%d%H%M%S)"
+  sudo install -m 600 -o root -g root "$KEY_FILE" "$backup"
+  printf 'saved invalid key: %s\n' "$backup"
+fi
+
 sudo install -D -m 600 -o root -g root "$TMP" "$KEY_FILE"
-echo -e "${GREEN}installed $KEY_FILE ($derived).${NC}"
-echo -e "${YELLOW}run 'just switch <host>' to populate /run/secrets.${NC}"
+printf 'installed key: %s\n' "$KEY_FILE"
+printf 'run just switch <host> to install secrets\n'
