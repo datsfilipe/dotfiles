@@ -17,7 +17,7 @@ in {
       pavucontrol
       playerctl
       pulsemixer
-      nvtopPackages.full
+      nvtop
       cava
       libva-utils
       vdpauinfo
