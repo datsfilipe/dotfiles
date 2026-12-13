@@ -2,8 +2,15 @@
   lib,
   mylib,
   myvars,
+  pkgs,
   ...
-}: {
+}: let
+  gpuCrashMonitor = pkgs.writeShellApplication {
+    name = "gpu-crash-monitor";
+    runtimeInputs = with pkgs; [coreutils gnugrep lm_sensors pciutils systemd];
+    text = builtins.readFile ./gpu-crash-monitor.sh;
+  };
+in {
   imports = (mylib.file.scanPaths ../../../modules "user.nix") ++ [./packages.nix];
 
   modules.hardware.machine.hostname = "dtsf-pc";
@@ -59,6 +66,16 @@
   };
 
   modules.themes.${myvars.hostsConfig.theme}.enable = true;
+
+  systemd.user.services.gpu-crash-monitor = {
+    Unit.Description = "Record AMD GPU and hardware errors for crash diagnosis";
+    Service = {
+      ExecStart = "${gpuCrashMonitor}/bin/gpu-crash-monitor";
+      Restart = "always";
+      RestartSec = 5;
+    };
+    Install.WantedBy = ["default.target"];
+  };
 
   xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
     "$schema" = "https://opencode.ai/config.json";
