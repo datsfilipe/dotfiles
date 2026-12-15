@@ -232,7 +232,7 @@ binds {
   Mod+Q {
     close-window
   }
-  Super+Alt+L repeat=false {
+  Super+Alt+L repeat=false allow-when-locked=true {
     spawn "wlock"
   }
   Mod+Shift+E repeat=false {
