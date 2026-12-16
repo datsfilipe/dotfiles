@@ -50,6 +50,9 @@ in {
   modules.programs.git.enable = true;
   modules.programs.terminal.default = myvars.hostsConfig.terminal;
 
+  home.file.".local/share/Steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/autoexec.cfg".source =
+    ./kscerato.cfg;
+
   modules.editors.neovim.user.enable = true;
 
   modules.desktop.colorscheme = {
