@@ -49,6 +49,8 @@
   modules.programs.archbox.system.enable = true;
   modules.programs.fhs.system.enable = true;
   modules.programs.games.system.enable = true;
+  cachyos-eac.enable = true;
+  services.epic-eac.enable = true;
   modules.programs.browsers.system.enable = true;
 
   systemd.services.pritunl-client = {

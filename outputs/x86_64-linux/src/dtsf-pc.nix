@@ -11,6 +11,9 @@
   nixos-modules =
     [
       inputs.sops-nix.nixosModules.sops
+      inputs.cachyos-eac.nixosModules.cachyos-eac
+      inputs.cachyos-eac.nixosModules.epic-eac
+      {nixpkgs.overlays = [inputs.cachyos-eac.overlays.default];}
     ]
     ++ (map mylib.file.relativeToRoot [
       "hosts/${name}"

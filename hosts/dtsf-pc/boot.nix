@@ -5,9 +5,13 @@
 }: {
   environment.systemPackages = with pkgs; [
     efibootmgr
+    sbctl
+    sbsigntool
+    cachyosKernels.cachyos-eac-signing-key
   ];
 
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+  security.lsm = lib.mkForce [];
 
   boot.initrd.kernelModules = ["amdgpu"];
 
