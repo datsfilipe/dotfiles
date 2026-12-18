@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 with lib; let
@@ -10,5 +11,6 @@ in {
 
   config = mkIf cfg.enable {
     programs.steam.enable = true;
+    environment.systemPackages = [pkgs.epic-games-launcher];
   };
 }
