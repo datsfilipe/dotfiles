@@ -51,7 +51,7 @@ in {
   modules.programs.terminal.default = myvars.hostsConfig.terminal;
 
   home.file.".local/share/Steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/autoexec.cfg".source =
-    ./kscerato.cfg;
+    ./cs2.cfg;
 
   modules.editors.neovim.user.enable = true;
 
