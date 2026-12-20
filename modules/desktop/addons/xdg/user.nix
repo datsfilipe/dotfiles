@@ -27,7 +27,7 @@ in {
       mimeApps = {
         enable = true;
         defaultApplications = let
-          browser = ["chromium.desktop"];
+          browser = ["brave-browser.desktop"];
           editor = ["nvim.desktop"];
         in {
           "application/json" = browser;

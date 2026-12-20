@@ -10,6 +10,5 @@ in {
 
   config = mkIf cfg.enable {
     environment.etc."brave/policies/managed/policy.json".source = ./conf/policy.json;
-    environment.etc."chromium/policies/managed/policy.json".source = ./conf/chromium-policy.json;
   };
 }

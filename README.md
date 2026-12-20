@@ -1,4 +1,4 @@
-<div align="center"\>
+<div align="center">
 
 # datsfilipe dotfiles
 
@@ -21,6 +21,7 @@
 ├── assets
 ├── hosts
 │   ├── dtsf-laptop
+│   ├── dtsf-mac
 │   ├── dtsf-pc
 │   └── dtsf-server
 ├── lib
@@ -48,38 +49,40 @@
 │   │   └── nvidia
 │   ├── programs
 │   ├── secrets
+│   ├── services
 │   └── themes
 ├── outputs
+│   ├── aarch64-darwin
+│   │   └── src
 │   └── x86_64-linux
 │       └── src
 ├── pkgs
 ├── scripts
-├── templates
 └── vars
 ```
 
 ### General directories
 
-- `assets`: images and other assets used in the readme.
+- `assets`: images and other assets used in the README.
 - `hosts`: hosts definitions (entry points for configurations).
 - `lib`: utility functions, including the recursive module scanner (`file.nix`).
 - `modules`: feature-based configuration modules (Vertical Slices).
   - `core`: base system definitions (boot, nix settings, security).
-  - `desktop`: window managers (niri, i3, sway), addons (astal, dunst), wallpaper, and desktop-specific configs.
+  - `desktop`: window managers (niri, i3, sway), addons, wallpaper, and desktop-specific configs.
   - `editors`: text editor configurations (neovim).
   - `hardware`: hardware abstraction (audio, bluetooth, nvidia).
   - `programs`: gui apps, cli tools, and terminal emulators.
   - `secrets`: secrets module using sops.
+  - `services`: service modules such as Ollama.
   - `themes`: centralized theming logic.
-- `outputs`: outputs of the config.
+- `outputs`: NixOS and nix-darwin host outputs.
 - `pkgs`: custom packages and scripts.
 - `scripts`: maintenance and utility scripts.
-- `templates`: flake templates.
 - `vars`: global variables used in the config.
 
 ### General slices
 
-The repository now uses a **Vertical Slice** architecture. Instead of separating by layer (home/system), files are organized by feature.
+The repository uses a **Vertical Slice** architecture. Instead of separating by layer (home/system), files are organized by feature.
 
   - **File Naming Convention**:
       - `os.nix`: Contains **NixOS** configurations (services, drivers, portals, users).
@@ -94,17 +97,16 @@ The repository now uses a **Vertical Slice** architecture. Instead of separating
 
 ### Usage
 
-- To add a new host, create a host definition in `hosts/`. You can now toggle features by importing the scanner and enabling specific modules (e.g., `modules.desktop.wm.niri.system.enable = true`).
+- Host definitions live in `hosts/`; feature modules are enabled per host.
 - `nixos-generate-config` can be used to generate a new host hardware configuration file.
-- This repository submodules use ssh url's, so you need to update it as needed.
 - `flake.nix` is the authoritative definition of the repository inputs and outputs.
 
 ## Star History
 
 <a href="https://star-history.com/#datsfilipe/dotfiles&Date">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=datsfilipe/dotfiles&type=Date&theme=dark" /\>
-<source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=datsfilipe/dotfiles&type=Date" /\>
-<img alt="Star History Chart" src="https://api.star-history.com/svg?repos=datsfilipe/dotfiles&type=Date" /\>
+<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=datsfilipe/dotfiles&type=Date&theme=dark" />
+<source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=datsfilipe/dotfiles&type=Date" />
+<img alt="Star History Chart" src="https://api.star-history.com/svg?repos=datsfilipe/dotfiles&type=Date" />
 </picture>
 </a>

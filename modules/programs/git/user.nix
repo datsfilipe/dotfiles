@@ -14,8 +14,11 @@
 
       includes = [
         {
-          path = "~/work/.gitconfig";
-          condition = "gitdir:~/work/";
+          condition = "gitdir:~/org/";
+          contents.user = {
+            name = myvars.userfullname;
+            email = myvars.useremail;
+          };
         }
       ];
 

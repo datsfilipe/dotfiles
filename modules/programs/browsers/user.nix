@@ -1,6 +1,5 @@
 {
   pkgs,
-  mypkgs,
   lib,
   config,
   ...
@@ -15,25 +14,22 @@ with lib; let
 in {
   options.modules.programs.browsers.user = {
     enable = mkEnableOption "Browser setup";
-    work.enable = mkEnableOption "Work browser" // {default = true;};
   };
 
   config = mkIf cfg.enable {
-    home.packages =
-      [
-        (pkgs.brave.override {
-          commandLineArgs = concatStringsSep " " [
-            "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoEncoder,WaylandWindowDecorations,WebUIDarkMode"
-            "--disable-features=OutdatedBuildDetector,UseChromeOSDirectVideoDecoder,Vulkan"
-            "--force-dark-mode"
-            "--ignore-gpu-blocklist"
-            "--disable-gpu-memory-buffer-video-frames"
-            "--no-first-run"
-            "--no-default-browser-check"
-          ];
-        })
-      ]
-      ++ lib.optional cfg.work.enable mypkgs.work-browser;
+    home.packages = [
+      (pkgs.brave.override {
+        commandLineArgs = concatStringsSep " " [
+          "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoEncoder,WaylandWindowDecorations,WebUIDarkMode"
+          "--disable-features=OutdatedBuildDetector,UseChromeOSDirectVideoDecoder,Vulkan"
+          "--force-dark-mode"
+          "--ignore-gpu-blocklist"
+          "--disable-gpu-memory-buffer-video-frames"
+          "--no-first-run"
+          "--no-default-browser-check"
+        ];
+      })
+    ];
 
     home.activation.braveFonts = lib.hm.dag.entryAfter ["writeBoundary"] ''
       $DRY_RUN_CMD ${seedFonts}/bin/seed-browser-fonts "$HOME/.config/BraveSoftware/Brave-Browser/Default/Preferences"

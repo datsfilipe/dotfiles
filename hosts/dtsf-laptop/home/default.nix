@@ -37,7 +37,6 @@ in {
   modules.programs.desktopapps.user.enable = true;
   modules.programs.bottom.user.enable = true;
   modules.programs.browsers.user.enable = true;
-  modules.programs.browsers.user.work.enable = false;
   modules.programs.anki.user.enable = true;
   modules.programs.krita.user = {
     enable = true;
