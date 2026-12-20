@@ -25,7 +25,7 @@ WlSessionLockSurface {
 
     anchors.fill: parent
     user: Quickshell.env("USER") ?? ""
-    wallpaper: Config.wallpaper
+    wallpaper: Config.lockWallpaper
     typed: root.controller.buffer.length
     busy: root.authenticating
     failed: root.failed

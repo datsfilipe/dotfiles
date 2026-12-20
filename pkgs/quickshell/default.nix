@@ -90,7 +90,8 @@ in
         --replace-fail @cyan@ ${lib.escapeShellArg colorscheme.colors.cyan} \
         --replace-fail @white@ ${lib.escapeShellArg colorscheme.colors.white}
       substituteInPlace $out/share/dats-quickshell/config/Config.qml \
-        --replace-fail @wallpaper@ ${lib.escapeShellArg wallpaper} \
+        --replace-fail @lockWallpaper@ ${lib.escapeShellArg "/home/${myvars.username}/.cache/wallpapers/master.png"} \
+        --replace-fail @greeterWallpaper@ ${lib.escapeShellArg "/var/cache/dats-wallpaper/master.png"} \
         --replace-fail @wallpaperDir@ ${lib.escapeShellArg wallpaperDir} \
         --replace-fail @terminal@ ${lib.escapeShellArg terminal} \
         --replace-fail @browser@ ${lib.escapeShellArg browser}

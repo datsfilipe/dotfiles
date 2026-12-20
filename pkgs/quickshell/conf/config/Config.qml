@@ -7,7 +7,8 @@ Singleton {
   readonly property string terminal: "@terminal@"
   readonly property string browser: "@browser@"
   readonly property string wallpaperDir: "@wallpaperDir@"
-  readonly property string wallpaper: "@wallpaper@"
+  readonly property string lockWallpaper: "@lockWallpaper@"
+  readonly property string greeterWallpaper: "@greeterWallpaper@"
 
   readonly property string greeterUser: Quickshell.env("DATS_GREET_USER") ?? ""
   readonly property var greeterSession: [Quickshell.env("DATS_GREET_SESSION") ?? ""]

@@ -108,6 +108,7 @@ ShellRoot {
 
       anchors.fill: parent
       user: root.user
+      wallpaper: Config.greeterWallpaper
       typed: root.buffer.length
       busy: Greetd.state === GreetdState.Authenticating && !root.awaitingResponse
       failed: root.failed

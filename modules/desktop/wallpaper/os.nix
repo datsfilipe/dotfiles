@@ -93,6 +93,10 @@ in {
   };
 
   config = mkIf cfg.enable {
+    systemd.tmpfiles.rules = [
+      "d /var/cache/dats-wallpaper 0755 ${myvars.username} users - -"
+    ];
+
     systemd.user.services.wallpaper = {
       enable = true;
       description = "Wallpaper Renderer";
@@ -206,6 +210,13 @@ in {
            echo "$LAYOUT" > "$LAYOUT_FILE"
         else
            echo "[Updater] No changes detected."
+        fi
+
+        GREETER_WALLPAPER="/var/cache/dats-wallpaper/master.png"
+        if [ "$CHANGES_DETECTED" -eq 1 ] || [ ! -f "$GREETER_WALLPAPER" ]; then
+            cp "$CACHE_DIR/master.png" "$GREETER_WALLPAPER.tmp"
+            chmod 0644 "$GREETER_WALLPAPER.tmp"
+            mv "$GREETER_WALLPAPER.tmp" "$GREETER_WALLPAPER"
         fi
 
         if [[ "$XDG_CURRENT_DESKTOP" == *"GNOME"* ]]; then

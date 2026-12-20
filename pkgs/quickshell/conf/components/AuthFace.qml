@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import qs.config
@@ -32,27 +31,15 @@ Item {
 
     anchors.fill: parent
     source: root.wallpaper === "" ? "" : "file://" + root.wallpaper
-    sourceSize.width: 480
     fillMode: Image.PreserveAspectCrop
-    visible: false
+    visible: status === Image.Ready
     asynchronous: false
     cache: true
   }
 
-  MultiEffect {
-    anchors.fill: parent
-    source: backdrop
-    visible: backdrop.status === Image.Ready
-    blurEnabled: true
-    blur: 1
-    blurMax: 32
-    brightness: -0.4
-    saturation: -0.3
-  }
-
   Rectangle {
     anchors.fill: parent
-    color: Appearance.alpha(Appearance.colors.base, backdrop.status === Image.Ready ? 0.5 : 1)
+    color: Appearance.alpha(Appearance.colors.base, backdrop.status === Image.Ready ? 0.45 : 1)
   }
 
   ColumnLayout {
