@@ -100,6 +100,24 @@ in {
     }
 
     (mkIf cfg.greeter.enable {
+      systemd.services.greeter-wallpaper = {
+        description = "Prepare wallpaper for the login screen";
+        wantedBy = ["greetd.service"];
+        before = ["greetd.service"];
+        after = ["systemd-tmpfiles-setup.service"];
+        path = [pkgs.coreutils];
+        script = ''
+          source="/home/${myvars.username}/.cache/wallpapers/master.png"
+          destination="/var/cache/dats-wallpaper/master.png"
+          if [ -f "$source" ]; then
+            install -d -m 0755 -o ${myvars.username} -g users /var/cache/dats-wallpaper
+            install -m 0644 "$source" "$destination.boot-tmp"
+            mv "$destination.boot-tmp" "$destination"
+          fi
+        '';
+        serviceConfig.Type = "oneshot";
+      };
+
       services.greetd = {
         enable = true;
         settings.default_session = {
