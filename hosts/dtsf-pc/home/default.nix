@@ -46,6 +46,10 @@
   home.file.".local/share/Steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/autoexec.cfg".source =
     ./cs2.cfg;
 
+  home.file.".local/share/Steam/steam_dev.cfg".text = ''
+    unShaderBackgroundProcessingThreads 2
+  '';
+
   modules.editors.neovim.user.enable = true;
 
   modules.desktop.colorscheme = {
