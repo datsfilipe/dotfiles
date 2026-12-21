@@ -12,6 +12,12 @@
 
   modules.editors.neovim.system.enable = true;
 
+  fileSystems."/home/dtsf/storage" = {
+    device = "/dev/disk/by-label/dtsf-nvme";
+    fsType = "ext4";
+    options = ["nofail"];
+  };
+
   networking = {
     networkmanager.unmanaged = ["interface-name:enp2s0" "interface-name:wlp3s0"];
     interfaces.enp2s0.ipv4.addresses = [
