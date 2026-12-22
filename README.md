@@ -2,15 +2,15 @@
 
 # datsfilipe dotfiles
 
-<img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/datsfilipe/dotfiles?colorA=78a9ff&colorB=f4f4f4&style=for-the-badge&logo=github">
-<img alt="GitHub issues" src="https://img.shields.io/github/issues/datsfilipe/dotfiles?colorA=78a9ff&colorB=f4f4f4&style=for-the-badge&logo=github">
+<img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/datsfilipe/dotfiles?colorA=32302f&colorB=d79921&style=for-the-badge&logo=github">
+<img alt="GitHub issues" src="https://img.shields.io/github/issues/datsfilipe/dotfiles?colorA=32302f&colorB=d79921&style=for-the-badge&logo=github">
 
 <br>
 <br>
 
-![Preview](./assets/preview.png)
+![Gruvbox desktop with wallpaper and status bar](./assets/preview.png)
 
-![Preview](./assets/preview2.png)
+![Gruvbox desktop with system stats panel](./assets/preview2.png)
 
 </div>
 
