@@ -31,10 +31,10 @@ in {
   };
 
   hostsConfig = {
-    theme = "carbon";
+    theme = "gruvbox";
     terminal = "alacritty";
     browser = "brave";
-    wallpaper = "/home/dtsf/gdrive/walls/70.png";
+    wallpaper = "/home/dtsf/gdrive/walls/74.png";
     wallpaper-zoom = 0;
 
     monitors = {
