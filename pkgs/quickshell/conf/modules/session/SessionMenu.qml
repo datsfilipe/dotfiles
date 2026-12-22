@@ -99,7 +99,7 @@ Overlay {
       Layout.alignment: Qt.AlignHCenter
       Layout.preferredWidth: Appearance.sizes.mascotSize
       Layout.preferredHeight: Appearance.sizes.mascotSize
-      source: "root:/assets/asuka.gif"
+      source: "root:/assets/ranni.gif"
       fillMode: Image.PreserveAspectFit
       smooth: true
       playing: root.shown
