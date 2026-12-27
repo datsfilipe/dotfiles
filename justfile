@@ -1,3 +1,5 @@
+switch_command := if os() == "macos" { "/bin/bash outputs/conf/darwin_switch.sh" } else { "sudo nixos_switch" }
+
 default:
   @just --list
 
@@ -25,10 +27,10 @@ build target mode="default":
   nixos_build {{target}} {{mode}}
 
 switch target mode="default":
-  sudo nixos_switch {{target}} {{mode}}
+  {{switch_command}} {{quote(target)}} {{quote(mode)}}
 
 update target mode="update":
-  sudo nixos_switch {{target}} {{mode}}
+  {{switch_command}} {{quote(target)}} {{quote(mode)}}
 
 archbox:
   distrobox assemble create --file ~/.config/distrobox/containers.ini

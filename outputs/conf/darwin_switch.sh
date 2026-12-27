@@ -1,15 +1,24 @@
+set -euo pipefail
+
 main() {
-  local target=".#$1"
-  local mode="$2"
-  if [ "$mode" = "debug" ]; then
-    darwin-rebuild switch --flake "$target" --show-trace --verbose
-  elif [ "$mode" = "update" ]; then
-    nix flake update
-    darwin-rebuild switch --flake "$target"
-  else
-    nix flake update datsnvim
-    darwin-rebuild switch --flake "$target"
+  local host="$1"
+  local mode="${2:-default}"
+  if [[ "$host" == "dtsf-mac" && "$(id -un)" == "dtsf" ]]; then
+    host="dtsf-mac-dtsf"
   fi
+
+  local rebuild
+  rebuild="$(command -v darwin-rebuild)"
+  local args=(switch --flake ".#$host")
+
+  case "$mode" in
+    debug) args+=(--show-trace --verbose) ;;
+    update) nix flake update ;;
+    default) ;;
+    *) printf 'Unknown switch mode: %s\n' "$mode" >&2; return 2 ;;
+  esac
+
+  sudo -H "$rebuild" "${args[@]}"
 }
 
 main "$@"
