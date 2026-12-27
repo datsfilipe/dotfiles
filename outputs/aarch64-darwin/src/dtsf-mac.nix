@@ -8,8 +8,15 @@
   ...
 } @ args: let
   name = "dtsf-mac";
-  macVars = myvars // {username = "filipe.lima";};
-  specialArgs = genSpecialArgs system // {myvars = macVars;};
+  mkMac = username: let
+    macVars = myvars // {inherit username;};
+    specialArgs = genSpecialArgs system // {myvars = macVars;};
+  in
+    mylib.darwinSystem (args
+      // {
+        inherit darwin-modules home-modules specialArgs;
+        myvars = macVars;
+      });
 
   darwin-modules =
     [
@@ -29,10 +36,7 @@
     ]);
 in {
   darwinConfigurations = {
-    "${name}" = mylib.darwinSystem (args
-      // {
-        inherit darwin-modules home-modules specialArgs;
-        myvars = macVars;
-      });
+    "${name}" = mkMac "filipe.lima";
+    "${name}-dtsf" = mkMac "dtsf";
   };
 }

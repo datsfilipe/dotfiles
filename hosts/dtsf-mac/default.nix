@@ -8,6 +8,10 @@
 }: let
   homeDir = "/Users/${myvars.username}";
 
+  bravePolicy = pkgs.writeText "brave-managed-policy.plist" (
+    lib.generators.toPlist {escape = true;} (builtins.fromJSON (builtins.readFile ../../modules/programs/browsers/conf/policy.json))
+  );
+
   blockedHostsBegin = "# BEGIN nix-darwin blocked-hosts";
   blockedHostsEnd = "# END nix-darwin blocked-hosts";
   blockedHostsBlock =
@@ -110,18 +114,34 @@ in {
       autoUpdate = true;
       cleanup = "none";
     };
-    casks = [
-      "tableplus"
-      "zoom"
-      "slack"
-      "bitwarden"
-      "google-drive"
-    ];
+    casks =
+      [
+        "brave-browser"
+        "tableplus"
+        "bitwarden"
+        "google-drive"
+      ]
+      ++ lib.optionals (myvars.username == "filipe.lima") ["zoom" "slack"];
   };
 
   security.pam.services.sudo_local.touchIdAuth = true;
 
   system.activationScripts.postActivation.text = ''
+    bravePolicyPath="/Library/Managed Preferences/com.brave.Browser.plist"
+    if [ -e "$bravePolicyPath" ] || [ -L "$bravePolicyPath" ]; then
+      case "$(readlink "$bravePolicyPath" || true)" in
+        /nix/store/*-brave-managed-policy.plist) ;;
+        *)
+          echo "Leaving existing Brave policy at $bravePolicyPath" >&2
+          bravePolicyPath=
+          ;;
+      esac
+    fi
+    if [ -n "$bravePolicyPath" ]; then
+      mkdir -p "/Library/Managed Preferences"
+      ln -sfn ${bravePolicy} "$bravePolicyPath"
+    fi
+
     dscl . -create /Users/${myvars.username} UserShell /run/current-system/sw/bin/fish
 
     block=${lib.escapeShellArg blockedHostsBlock}
@@ -150,6 +170,32 @@ in {
   };
 
   system = {
+    defaults.CustomUserPreferences = lib.optionalAttrs (myvars.username == "dtsf") {
+      ".GlobalPreferences"."com.apple.scrollwheel.scaling" = 0.875;
+    };
+
+    keyboard = {
+      enableKeyMapping = true;
+      userKeyMapping = [
+        {
+          HIDKeyboardModifierMappingSrc = 30064771296;
+          HIDKeyboardModifierMappingDst = 30064771299;
+        }
+        {
+          HIDKeyboardModifierMappingSrc = 30064771299;
+          HIDKeyboardModifierMappingDst = 30064771296;
+        }
+        {
+          HIDKeyboardModifierMappingSrc = 30064771300;
+          HIDKeyboardModifierMappingDst = 30064771303;
+        }
+        {
+          HIDKeyboardModifierMappingSrc = 30064771303;
+          HIDKeyboardModifierMappingDst = 30064771300;
+        }
+      ];
+    };
+
     defaults = {
       NSGlobalDomain = {
         AppleShowAllExtensions = true;
