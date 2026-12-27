@@ -16,7 +16,7 @@
   boot.initrd.kernelModules = ["amdgpu"];
 
   boot.kernelParams = [
-    "amdgpu.dcfeaturemask=0x402"
+    "amdgpu.dcfeaturemask=0x2"
     "ttm.pages_limit=30720000"
     "amdgpu.gttsize=120000"
   ];

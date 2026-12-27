@@ -43,7 +43,7 @@ in {
           name = "HDMI-A-1";
           focus = true;
           resolution = "3840x2160";
-          refreshRate = "120.000";
+          refreshRate = "60.000";
           scale = "2";
           nvidiaSettings = {
             coordinate = {

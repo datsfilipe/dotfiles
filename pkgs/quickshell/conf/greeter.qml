@@ -89,48 +89,54 @@ ShellRoot {
     }
   }
 
-  PanelWindow {
-    id: window
+  Variants {
+    model: Quickshell.screens
 
-    color: Appearance.colors.base
-    focusable: true
-    exclusionMode: ExclusionMode.Ignore
+    PanelWindow {
+      required property var modelData
 
-    anchors {
-      top: true
-      bottom: true
-      left: true
-      right: true
-    }
+      screen: modelData
 
-    AuthFace {
-      id: face
+      color: Appearance.colors.base
+      focusable: true
+      exclusionMode: ExclusionMode.Ignore
 
-      anchors.fill: parent
-      user: root.user
-      wallpaper: Config.greeterWallpaper
-      typed: root.buffer.length
-      busy: Greetd.state === GreetdState.Authenticating && !root.awaitingResponse
-      failed: root.failed
-      message: root.message
-      caption: Greetd.state === GreetdState.ReadyToLaunch ? "starting session…" : ""
-    }
-
-    Connections {
-      function onFailedChanged(): void {
-        if (root.failed)
-          face.reject();
+      anchors {
+        top: true
+        bottom: true
+        left: true
+        right: true
       }
 
-      target: root
-    }
+      AuthFace {
+        id: face
 
-    Item {
-      anchors.fill: parent
-      focus: true
-      Keys.onPressed: event => {
-        root.handleKey(event);
-        event.accepted = true;
+        anchors.fill: parent
+        user: root.user
+        wallpaper: Config.greeterWallpaper
+        typed: root.buffer.length
+        busy: Greetd.state === GreetdState.Authenticating && !root.awaitingResponse
+        failed: root.failed
+        message: root.message
+        caption: Greetd.state === GreetdState.ReadyToLaunch ? "starting session…" : ""
+      }
+
+      Connections {
+        function onFailedChanged(): void {
+          if (root.failed)
+            face.reject();
+        }
+
+        target: root
+      }
+
+      Item {
+        anchors.fill: parent
+        focus: true
+        Keys.onPressed: event => {
+          root.handleKey(event);
+          event.accepted = true;
+        }
       }
     }
   }
