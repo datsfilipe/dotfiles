@@ -11,6 +11,9 @@ in {
 
   config = mkIf cfg.enable {
     programs.steam.enable = true;
-    environment.systemPackages = [pkgs.epic-games-launcher];
+    environment.systemPackages = with pkgs; [
+      epic-games-launcher
+      gamescope
+    ];
   };
 }
